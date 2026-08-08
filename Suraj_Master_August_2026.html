@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suraj — Data & AI Program Manager | Project Portfolio</title>
+<meta name="description" content="Suraj — PMP-certified Data & AI Project/Program Manager. Interactive project portfolio: data migration, vendor transformation, AWS modernisation." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: {
+            950: '#050a17',
+            900: '#0a1224',
+            850: '#0d1730',
+            800: '#101d3d',
+            700: '#16264d',
+            600: '#1c3260',
+          },
+          brass: {
+            300: '#e6d3a3',
+            400: '#d7bb7f',
+            500: '#c9a25c',
+            600: '#ad8748',
+          },
+          teal: {
+            300: '#8fe3d9',
+            400: '#5fd0c2',
+            500: '#38b6a6',
+          },
+        },
+        fontFamily: {
+          display: ['"Fraunces"', 'serif'],
+          sans: ['"Inter"', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #050a17;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(56,182,166,0.10), transparent 40%),
+      radial-gradient(circle at 88% 0%, rgba(201,162,92,0.08), transparent 45%),
+      linear-gradient(135deg, #030713 0%, #081020 22%, #0c1830 48%, #0a1428 72%, #030713 100%);
+    background-attachment: fixed;
+  }
+  ::selection { background: #c9a25c; color: #050a17; }
+
+  /* thin custom scrollbar for horizontal rows */
+  .scrollbar-thin::-webkit-scrollbar { height: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(201,162,92,0.45); border-radius: 8px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(201,162,92,0.7); }
+
+  .eyebrow {
+    letter-spacing: 0.28em;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* Ledger spine ticks for the timeline rail */
+  /*.ledger-rail {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(201,162,92,0.55) 0px,
+      rgba(201,162,92,0.55) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+    background-position: -1px 0;
+  }*/
+  .ledger-rail {
+  background-color: rgba(255,255,255,0.85);
+  }
+
+  .node-dot {
+    box-shadow: 0 0 0 4px #050a17, 0 0 0 5px rgba(201,162,92,0.35);
+  }
+  .node-dot.active {
+    box-shadow: 0 0 0 4px #050a17, 0 0 0 6px rgba(95,208,194,0.55), 0 0 18px rgba(95,208,194,0.55);
+  }
+
+  .card-hover {
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201,162,92,0.55);
+    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+  }
+
+  .tech-chip {
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  }
+  .tech-chip:hover {
+    transform: translateY(-3px);
+    border-color: rgba(95,208,194,0.6);
+    background-color: rgba(95,208,194,0.06);
+  }
+
+  .now-card {
+    scroll-snap-align: start;
+  }
+  .now-row {
+    scroll-snap-type: x proximity;
+  }
+
+  /* Modal */
+  #modalBackdrop {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .modal-enter {
+    animation: modalIn 0.35s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+  .fade-in { animation: fadeIn 0.3s ease both; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  }
+
+  .modal-scroll::-webkit-scrollbar { width: 8px; }
+  .modal-scroll::-webkit-scrollbar-track { background: transparent; }
+  .modal-scroll::-webkit-scrollbar-thumb { background: rgba(201,162,92,0.5); border-radius: 8px; }
+
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid #5fd0c2;
+    outline-offset: 3px;
+  }
+</style>
+</head>
+
+<body class="bg-navy-950 text-white font-sans antialiased">
+
+<!-- ============ NAV ============ -->
+<header class="fixed top-0 inset-x-0 z-40 border-b border-white/5 bg-navy-950/80 backdrop-blur-md">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="font-display text-lg tracking-wide text-white">Suraj Gurav<span class="text-brass-400">.</span></a>
+    <nav class="hidden sm:flex items-center gap-8 text-sm text-white/70 font-mono">
+      <a href="#now" class="hover:text-brass-400 transition-colors">Now</a>
+      <a href="#stack" class="hover:text-brass-400 transition-colors">Stack</a>
+      <a href="#timeline" class="hover:text-brass-400 transition-colors">Portfolio</a>
+      <a href="#contact" class="hover:text-brass-400 transition-colors">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="relative pt-32 pb-20 md:pt-44 md:pb-28 px-6 md:px-10 overflow-hidden">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-[220px_1fr] gap-10 md:gap-16 items-start">
+
+    <!-- Photo placeholder -->
+    <div class="flex md:justify-start justify-center">
+      <div class="relative">
+        <div class="w-40 h-40 md:w-48 md:h-48 rounded-full bg-navy-800 border border-white/10 flex items-center justify-center overflow-hidden">
+          <!-- Replace this block with: <img src="your-photo.jpg" class="w-full h-full object-cover" alt="Suraj"> -->
+          <img src="https://raw.githubusercontent.com/17rsuraj/Portfolio/main/photo.jpg" class="w-full h-full object-cover">		  
+        </div>
+        <div class="absolute -bottom-2 -right-2 w-9 h-9 rounded-full bg-teal-500 border-4 border-navy-950 flex items-center justify-center" title="Open to remote work">
+          <i class="fa-solid fa-signal text-navy-950 text-xs"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bio + USP -->
+    <div>
+      <p class="eyebrow text-teal-400 text-xs mb-4">DATA &amp; AI · PROGRAM &amp; PROJECT MANAGEMENT</p>
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl leading-[1.08] mb-6">
+        Hi, I&rsquo;m Suraj.
+      </h1>
+      <p class="text-lg md:text-xl text-white/85 leading-relaxed max-w-2xl mb-3">
+        I bring enterprise governance, sharp business acumen, and high-ownership leadership to remote teams &mdash; turning complex technical strategy into delivered business outcomes.
+      </p>
+      <p class="text-base md:text-lg text-white/60 leading-relaxed max-w-2xl mb-10">
+        I&rsquo;m a PMP-certified Strategic Program Manager (M.Sc. Engineering, AWS Certified) with 6+ years driving enterprise-level initiatives across pharma (MSD), e-commerce/adtech (Amazon), industrial automation (Cognex), and automotive (Bosch).
+      </p>
+
+      <p class="eyebrow text-brass-400 text-xs mb-4">WHY HIRE ME</p>
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div class="flex gap-3">
+          <i class="fa-solid fa-diagram-project text-teal-400 mt-1"></i>
+          <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">Strategic Data &amp; AI Execution</span> &mdash; grounded in high-value data platforms, AI, and systems architecture. I align complex technical roadmaps directly with business growth, operational efficiency, and commercial ROI.</p>
+        </div>
+        <div class="flex gap-3">
+          <i class="fa-solid fa-chart-line text-teal-400 mt-1"></i>
+          <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">Portfolio &amp; P&amp;L Impact</span> &mdash; proven record managing high-stakes portfolios contributing to &euro;40M+ in business impact, while restructuring workflows to slash project delivery and vendor costs by 33% to 75%.</p>
+        </div>
+        <div class="flex gap-3">
+          <i class="fa-solid fa-life-ring text-teal-400 mt-1"></i>
+          <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">Crisis Leadership &amp; Turnaround</span> &mdash; highly adept at stepping into ambiguous, stalled, or high-risk global initiatives, realigning cross-functional teams, renegotiating vendor scopes, and executing cleanly.</p>
+        </div>
+        <div class="flex gap-3">
+          <i class="fa-solid fa-arrows-left-right text-teal-400 mt-1"></i>
+          <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">Cross-Industry Versatility</span> &mdash; fluent across software, hardware-software integration, and cloud ecosystems. I bridge the gap between deep technical engineering teams and C-suite leadership.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOW: horizontal scroller ============ -->
+<section id="now" class="px-6 md:px-10 py-14 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <div class="flex items-end justify-between mb-6 flex-wrap gap-2">
+      <div>
+        <p class="eyebrow text-teal-400 text-xs mb-2">CURRENTLY ACTIVE</p>
+        <h2 class="font-display text-2xl md:text-3xl">What I&rsquo;m working on right now</h2>
+      </div>
+      <p class="text-xs text-white/40 font-mono hidden sm:block">scroll &rarr;</p>
+    </div>
+
+    <div id="nowRow" class="now-row flex gap-5 overflow-x-auto scrollbar-thin pb-4 -mx-1 px-1">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ TECH GRID ============ -->
+<section id="stack" class="px-6 md:px-10 py-14 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <p class="eyebrow text-brass-400 text-xs mb-2">TOOLBELT</p>
+    <h2 class="font-display text-2xl md:text-3xl mb-10">Technologies &amp; tools I work in</h2>
+    <div id="stackGroups" class="space-y-10">
+      <!-- injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline" class="px-6 md:px-10 py-16 border-t border-white/5">
+  <div class="max-w-6xl mx-auto">
+    <p class="eyebrow text-teal-400 text-xs mb-2">TRACK RECORD</p>
+    <h2 class="font-display text-2xl md:text-3xl mb-2">Project portfolio</h2>
+    <p class="text-white/50 text-sm max-w-xl mb-12">Twelve delivery engagements across healthcare, adtech, and industrial automation. Tap any card for the full situation &rarr; action &rarr; result case study.</p>
+
+    <div class="relative">
+      <!-- rail -->
+      <div class="ledger-rail absolute left-[13px] md:left-1/2 top-2 bottom-2 w-[3px] md:-translate-x-1/2"></div>
+      <div id="timelineList" class="relative space-y-10 md:space-y-16">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT / FOOTER ============ -->
+<footer id="contact" class="px-6 md:px-10 py-16 border-t border-white/5 mt-8">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+    <div>
+      <p class="eyebrow text-brass-400 text-xs mb-3">GET IN TOUCH</p>
+      <h2 class="font-display text-3xl md:text-4xl mb-3">Let&rsquo;s scope your next delivery.</h2>
+      <p class="text-white/55 text-sm max-w-md">Open to Senior Project Manager, Program Manager, Technical Project Manager, and Delivery Manager roles &mdash; DACH region &amp; global remote.</p>
+    </div>
+    <div class="flex flex-col gap-3 text-sm font-mono">
+      <a href="mailto:17.rsuraj@gmail.com" class="inline-flex items-center gap-2 text-white/80 hover:text-teal-400 transition-colors"><i class="fa-solid fa-envelope w-4"></i> 17.rsuraj@gmail.com</a>
+      <a href="https://www.linkedin.com/in/suraj-gurav-project-program-manager-data-it/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white/80 hover:text-teal-400 transition-colors"><i class="fa-brands fa-linkedin w-4"></i> LinkedIn</a>
+	  <a href="https://medium.com/@17.rsuraj" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-white/80 hover:text-teal-400 transition-colors"><i class="fa-brands fa-medium w-4"></i> Medium</a>
+    </div>
+  </div>
+  <p class="max-w-6xl mx-auto mt-14 text-xs text-white/25 font-mono">&copy; August <span id="year"></span> Suraj &middot; Munich, Germany</p>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div id="modalBackdrop" class="fixed inset-0 z-50 hidden bg-navy-950/80 items-center justify-center p-4 md:p-8">
+  <div id="modalCard" class="modal-enter bg-navy-850 border border-white/10 rounded-2xl w-full max-w-3xl max-h-[88vh] overflow-y-auto modal-scroll relative shadow-2xl">
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   DATA — edit this section to update portfolio content
+   ============================================================ */
+
+const currentProjects = [
+  {
+    name: `Practical Project Management Thought Leadership`,
+    objective: `Authoring a public article series on Medium that breaks down formal PM methodologies, governance strategies, and execution tactics into plain-language, practical insights.`,
+    timeline: `Since July 2026 &middot; Ongoing`,
+  },  
+  {
+    name: `MS Access to PowerApps Modernization`,
+    objective: `Leading developers to rebuild legacy MS Access tools into enterprise PowerApps feeding AWS Redshift, ensuring full Enterprise Architecture compliance.`,
+    timeline: `Since June 2026 &middot; Ongoing`,
+  },
+  {
+    name: `Responsible AI Stewardship`,
+    objective: `Championing actionable AI ethics, risk management frameworks, and compliance standards across MSD’s business and engineering teams.`,
+    timeline: `Since June 2026 &middot; Ongoing`,
+  },
+  {
+    name: `Multi-Vendor IT Security Enhancement`,
+    objective: `Closing critical IT security gaps across 4 key external data vendors to align third-party operations with enterprise compliance standards.`,
+    timeline: `Since January 2026 &middot; Ongoing`,
+  },
+  {
+    name: `AWS Redshift Infrastructure & Operations`,
+    objective: `Directing 6 data engineers for evolution and operation of an AWS Redshift data warehouse powering critical market intelligence for MSD Germany.`,
+    timeline: `Since January 2024 &middot; Ongoing`,
+  },
+  
+];
+
+const techStack = [
+  {
+    group: `Data &amp; Cloud Engineering`,
+    items: [
+      { name: `AWS Redshift`, icon: `fa-solid fa-server` },
+      { name: `AWS SageMaker`, icon: `fa-solid fa-brain` },
+      { name: `AWS IAM Policies`, icon: `fa-solid fa-key` },
+      { name: `Python`, icon: `fa-brands fa-python` },
+      { name: `SQL`, icon: `fa-solid fa-database` },
+      { name: `Data Warehouse`, icon: `fa-solid fa-warehouse` },
+      { name: `Power BI`, icon: `fa-solid fa-chart-column` },
+    ],
+  },
+  {
+    group: `AI-Augmented Delivery`,
+    items: [
+      { name: `ChatGPT`, icon: `fa-solid fa-comment-dots` },
+      { name: `Gemini AI`, icon: `fa-solid fa-star` },
+      { name: `Claude AI`, icon: `fa-solid fa-wand-magic-sparkles` },
+      { name: `Notion AI`, icon: `fa-solid fa-note-sticky` },
+      { name: `GitHub Copilot`, icon: `fa-brands fa-github` },
+    ],
+  },
+  {
+    group: `Governance &amp; Delivery`,
+    items: [
+      { name: `Jira`, icon: `fa-brands fa-jira` },
+      { name: `Confluence`, icon: `fa-brands fa-confluence` },
+      { name: `Mural`, icon: `fa-solid fa-chalkboard` },
+      { name: `Agile / Scrum`, icon: `fa-solid fa-arrows-rotate` },
+      { name: `PMP`, icon: `fa-solid fa-certificate` },
+    ],
+  },
+];
+
+// Ordered most-recent first by end date
+const projects = [
+  {
+    title: `HPV Vaccination Data Ingestion Automation`,
+    role: `Project Lead`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Jan 2026 &ndash; Mar 2026`,
+    durationLabel: `3 Months`,
+    team: `4 &middot; Project Lead, SME, Data Engineers`,
+    methodology: `Agile / Scrum (3 Sprints)`,
+    scope: `Full Data Pipeline Automation & Localization Error Mitigation`,
+    hero: `Delivered 2 weeks ahead of schedule, completely eliminating manual data uploads and localization errors to accelerate commercial healthcare analytics.`,
+    tags: [`AWS`, `Python`, `SQL`, `Jira`, `Confluence`],
+    situation: `German HPV vaccination data was manually processed and uploaded to the enterprise data warehouse by offshore teams. Differences in non-German operating systems caused frequent localization errors (misinterpreting German special characters and date formats), corrupting dataset accuracy and stalling commercial strategic decisions.`,
+    task: `Architect and implement an end-to-end automated data pipeline that eliminates manual intervention, handles localized character sets, and speeds up time-to-insight.`,
+    constraints: `Resource limitations on senior data engineers, dependency on key business SMEs, and strict data accuracy mandates.`,
+    actions: [
+      { label: `Sprint Planning &amp; Execution`, text: `Structured execution into three 3-week Agile sprints, aligning capacity with engineering leads and driving daily cross-functional progress checks.` },
+      { label: `Collaborative Solution Architecture`, text: `Led technical feasibility sessions with SMEs and data engineers, presenting 2 automated options to business stakeholders and guiding them toward a zero-manual-effort pipeline.` },
+      { label: `Localization Bug Fixes`, text: `Architected validation rules within the ingestion scripts to explicitly parse German characters (&auml;, &ouml;, &uuml;, &szlig;) and localized date formats cleanly regardless of the hosting server environment.` },
+      { label: `Early Delivery &amp; Handover`, text: `Conducted User Acceptance Testing (UAT) with business leads ahead of target and completed operational runbook handovers 2 weeks early.` },
+    ],
+    impact: [
+      { label: `Schedule Efficiency`, text: `Project completed and handed over 2 weeks ahead of schedule.` },
+      { label: `100% Error Reduction`, text: `Completely removed character corruption and date parsing failures in the database warehouse.` },
+      { label: `Operational Savings`, text: `Completely eliminated repetitive manual upload tasks for offshore operations teams, freeing up engineering capacity.` },
+    ],
+    artifacts: [
+      { label: `Engineering Artefacts`, text: `Automated Data Ingestion Flow Diagram & Localization Parsing Rules.` },
+      { label: `Sign-off Proof`, text: `UAT Sign-off Document & Operational Support Runbook.` },
+    ],
+  },
+  {
+    title: `IT Security Vendor Risk Assessment & Remediation (Phase 2)`,
+    role: `Project Manager`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Sep 2025 &ndash; Dec 2025`,
+    durationLabel: `4 Months`,
+    team: `6 &middot; PM, Legal Director, DPO, External Security Experts, Business Leads`,
+    methodology: `Hybrid Governance / Escalation Management`,
+    scope: `2 New HR Vendor Audits + Remediation of 4 High-Risk Legacy Vendors`,
+    hero: `Eliminated critical enterprise security vulnerabilities by enforcing 3 vendor remediations and terminating 1 non-compliant third-party contract.`,
+    tags: [`Jira`, `Risk Register`, `Escalation Workflows`],
+    situation: `Building on Phase 1, MSD needed to assess 2 new vendors managing sensitive employee data while simultaneously driving mandatory security remediation for 4 vendors previously identified as high risk.`,
+    task: `Manage the end-to-end assessment of new HR vendors and negotiate/enforce binding security improvement plans with existing non-compliant external partners.`,
+    constraints: `Tight 4-month timeframe, high vendor friction, potential business disruption upon contract termination, and strict legal boundaries.`,
+    actions: [
+      { label: `Process Reuse &amp; Efficiency`, text: `Reused and optimized the Phase 1 audit model to cut onboarding times for assessing the 2 new HR-focused vendors.` },
+      { label: `Active Risk Response &amp; Escalation`, text: `When a high-risk vendor became non-responsive, applied a pre-planned risk response by switching project status to "Amber," rallying business leads, and escalating directly to the Steering Committee.` },
+      { label: `Vendor Negotiations`, text: `Facilitated technical alignment meetings between cybersecurity experts and external vendor executives to translate audit findings into actionable, contractually binding remediation plans.` },
+      { label: `Contract Governance`, text: `Partnered with Legal, Procurement, and Business Leadership to execute a controlled contract termination for a vendor refusing compliance, completely removing the security vector.` },
+    ],
+    impact: [
+      { label: `Risk Reduction`, text: `Secured binding written commitments for technical security enhancements from 3 key software vendors.` },
+      { label: `Zero-Tolerance Security Enforcement`, text: `Terminated 1 high-risk vendor contract, eliminating enterprise exposure to unmitigated data leakage.` },
+      { label: `Rapid Resolution`, text: `Successfully guided 1 newly assessed vendor from audit identification to complete gap remediation within weeks.` },
+    ],
+    artifacts: [
+      { label: `Risk Governance`, text: `Vendor Corrective Action Plan (CAP) Framework.` },
+      { label: `Executive Artifacts`, text: `Steering Committee Escalation Matrix & Vendor Offboarding Checklist.` },
+    ],
+  },
+  {
+    title: `Plan-On-Page Portfolio Transparency Dashboard`,
+    role: `Project Lead`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Aug 2025 &ndash; Nov 2025`,
+    durationLabel: `4 Months`,
+    team: `4 &middot; Project Lead, BI/Power Automate Dev, 2 Junior Jira Engineers`,
+    methodology: `Agile / Iterative Prototyping`,
+    scope: `Strategic Initiative Executive Portfolio Visualization ($0 Extra Budget)`,
+    hero: `Turned around an off-track portfolio project with $0 budget by leveraging existing internal resources to deploy an automated executive Power BI dashboard.`,
+    tags: [`Power BI`, `Jira Automations`, `Power Automate`, `Confluence`],
+    situation: `MSD Germany leadership lacked clear oversight across strategic "Plan-On-Page" initiatives due to fragmented status reports. An earlier project attempt stagnated due to lack of direction, unclear solution design, and zero external budget allocation.`,
+    task: `Step in as Project Lead to salvage the initiative, clarify technical requirements, build an automated executive visualization tool, and train the project team within strict resource constraints.`,
+    constraints: `Zero additional budget for external consulting, reliance on junior internal team members, and urgent leadership demand for portfolio clarity.`,
+    actions: [
+      { label: `Project Turnaround &amp; Scope Definition`, text: `Conducted stakeholder discovery sessions, translated vague executive needs into technical requirements, and presented 2 feasibility options to leadership before locking in a Power BI + Jira + Power Automate architecture.` },
+      { label: `Resource Optimization &amp; Upskilling`, text: `Upskilled existing internal talent by reorganizing roles &mdash; assigning 1 engineer to handle both Power BI and Power Automate, while personally mentoring 2 junior team members on Jira automated workflows.` },
+      { label: `Agile Prototyping`, text: `Built a rapid Proof of Concept (PoC) within weeks, conducting iterative review loops with business stakeholders to align UI/UX, metric calculations, and filtering logic before full buildout.` },
+      { label: `Global Collaboration`, text: `Coordinated targeted ad-hoc technical support from global IT colleagues to unblock pipeline automation bottlenecks without incurring additional project costs.` },
+    ],
+    impact: [
+      { label: `Executive Visibility`, text: `Consolidated fragmented business updates into a live dashboard for executive decision-making on project prioritization and resource allocation.` },
+      { label: `Zero-Cost Delivery`, text: `Successfully delivered an enterprise-grade reporting solution using internal talent without additional capital expenditure.` },
+      { label: `Automation`, text: `Replaced manual slide deck updates with automated Jira-to-Power BI data syncs.` },
+    ],
+    artifacts: [
+      { label: `Portfolio Visuals`, text: `Power BI Executive Portfolio Dashboard Wireframe & Architecture Schema.` },
+      { label: `Training &amp; Governance`, text: `Jira Automation Workflow Map & User Operational Guide.` },
+    ],
+  },
+  {
+    title: `Pharmascope Bridge AWS Application Development`,
+    role: `Project Manager`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Mar 2025 &ndash; Aug 2025`,
+    durationLabel: `6 Months`,
+    team: `5 &middot; PM, Senior Data Architect, 3 Data Engineers`,
+    methodology: `Agile / SDLC / Hybrid`,
+    scope: `Legacy Oracle Replacement to Native AWS Ingestion Architecture`,
+    hero: `Avoided costly recurring COTS licensing fees by delivering a custom AWS data ingestion platform ahead of legacy system deprecation.`,
+    tags: [`AWS`, `Oracle`, `Jira`, `Confluence`, `SDLC`],
+    situation: `Support for a critical legacy Oracle-based application ingesting all German market sales data into MSD&rsquo;s data warehouse was ending. Off-the-shelf replacement software (COTS) involved steep recurring subscription fees, while the existing tool suffered from poor legacy documentation.`,
+    task: `Reverse-engineer the undocumented legacy Oracle platform and build, test, and deploy a fully owned, native AWS ingestion pipeline ("Pharmascope Bridge") before vendor support expired.`,
+    constraints: `Hard deadline driven by vendor system end-of-life (June 2025), missing source documentation, and complex business transformation logic.`,
+    actions: [
+      { label: `Dual-Stream Execution Strategy`, text: `Split development into 2 parallel tracks: Stream 1 focused on reverse-engineering legacy SQL logic; Stream 2 focused on architecting native AWS pipelines.` },
+      { label: `Stakeholder Validation`, text: `Facilitated continuous verification checkpoints with commercial business users to confirm reverse-engineered business rules before writing target AWS code, avoiding late-stage redesigns.` },
+      { label: `SDLC Governance`, text: `Onboarded 2 new engineers and established strict SDLC controls, weekly sprint status reporting, monthly executive steering reviews, and comprehensive UAT workflows.` },
+      { label: `Operational Readiness`, text: `Formulated an operational maintenance plan, leading seamless cutover, deployment validation, and live production ingestion.` },
+    ],
+    impact: [
+      { label: `Financial Savings`, text: `Saved tens of thousands annually by opting for a one-time custom build over expensive, recurring COTS licensing.` },
+      { label: `Business Continuity`, text: `Achieved seamless cutover with zero downtime or disruption to German market sales data analytics.` },
+      { label: `IP Ownership`, text: `Successfully transferred application ownership back to internal MSD IT teams with full SDLC documentation.` },
+    ],
+    artifacts: [
+      { label: `Technical SDLC`, text: `Reverse-Engineered Business Logic Matrix & AWS Architecture Blueprint.` },
+      { label: `Handover Documentation`, text: `Operational Support & Maintenance Runbook.` },
+    ],
+  },
+  {
+    title: `Vendor Consolidation & Operating Model Optimization`,
+    role: `Project Manager`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Jan 2025 &ndash; Jun 2025`,
+    durationLabel: `6 Months`,
+    team: `8 &middot; PM, 5 External Data Engineers, Internal Architects, Data Scientists`,
+    methodology: `Agile / Managed Transition / Change Control`,
+    scope: `AWS Redshift Data Warehouse Vendor Restructuring`,
+    hero: `Consolidated 3 external engineering vendors down to 1 while downsizing total external headcount by 40% with zero loss of critical operational knowledge.`,
+    tags: [`AWS Redshift`, `GitHub Copilot`, `Jira`, `Confluence`, `Change Control Board`],
+    situation: `AWS Redshift data warehouse development was fragmented across 5 external engineers from 3 separate vendors, creating massive administrative overhead, high vendor costs, severe operational silos, and low internal documentation quality.`,
+    task: `Consolidate external operations into a single primary vendor (3 engineers total, including 1 Lead Architect), execute complete knowledge transfer (KT), and build internal technical documentation equity.`,
+    constraints: `High dependency on outgoing external contractors, unexpected early departure of a key vendor architect, and fixed operational delivery schedules.`,
+    actions: [
+      { label: `Structured Knowledge Transfer`, text: `Designed a 3-tier KT methodology: recorded technical sessions &rarr; knowledge capture using GenAI (Copilot) into Confluence &rarr; shadowing &rarr; reverse-shadowing (incoming engineers lead with outgoing observing).` },
+      { label: `Quality Verification`, text: `Introduced a formal technical examination protocol where outgoing engineers generated validation questionnaires for incoming engineers prior to sign-off.` },
+      { label: `Agile Risk Response &amp; Fast-Tracking`, text: `When a key Senior Architect resigned early mid-transition, immediately pivoted by bringing internal data scientists/engineers into KT sessions, fast-tracking critical path activities, and raising a formal Change Request to the CCB.` },
+      { label: `Scope Governance`, text: `Managed a CCB-approved change request to focus technical documentation on 16 mission-critical subject areas, preserving quality standards under compressed timelines.` },
+    ],
+    impact: [
+      { label: `Cost &amp; Overhead Reduction`, text: `Consolidated 3 vendor contracts into 1, reducing external engineering headcount from 5 to 3 and drastically lowering vendor management overhead.` },
+      { label: `Documentation Equity`, text: `Built a comprehensive enterprise documentation hub covering 16 critical Redshift data pipelines using AI-assisted drafting.` },
+      { label: `Internal Knowledge Retention`, text: `Successfully transferred core architecture knowledge back to internal MSD engineers, eliminating vendor lock-in risk.` },
+    ],
+    artifacts: [
+      { label: `Transition Framework`, text: `Phased Offboarding & Reverse-Shadowing Protocol.` },
+      { label: `Governance Record`, text: `Formal CCB Scope Change Request & 16-Point Data Architecture Matrix.` },
+    ],
+  },
+  {
+    title: `IT Security Vendor Risk Assessment (Phase 1)`,
+    role: `Project Manager`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `Dec 2024 &ndash; Mar 2025`,
+    durationLabel: `4 Months`,
+    team: `5 &middot; PM, 2 External Cybersecurity Experts, Vendor Managers, Technical Leads`,
+    methodology: `Waterfall / Governance Framework`,
+    scope: `Risk Audit of 5 Strategic External Vendors`,
+    hero: `Successfully audited 100% of targeted high-risk vendors exchanging sensitive data, uncovering elevated security risks in 80% of audited partners.`,
+    tags: [`Risk Register`, `MS Project`, `Security Assessment Frameworks`],
+    situation: `MSD was exchanging confidential customer and operational data with external vendors, but IT Security leadership lacked clear visibility into vendor data-handling standards, exposing the firm to severe data breach and regulatory compliance risks.`,
+    task: `Formalize and execute a Phase 1 risk assessment framework across 5 active external vendors handling sensitive business data to establish baseline posture and determine contract continuity.`,
+    constraints: `Time-bound assessment window, potential non-cooperation from third-party vendors, and strict data privacy regulations.`,
+    actions: [
+      { label: `Governance &amp; Risk Management`, text: `Authored the comprehensive Project Management Plan (scope, schedule, risk log) and designed a risk register tracking vendor non-cooperation, evidence latency, and technical gaps.` },
+      { label: `Cross-Functional Orchestration`, text: `Facilitated joint working sessions between external cybersecurity SMEs and MSD technical teams to draft a standardized security questionnaire spanning MFA, access governance, breach detection, and incident response.` },
+      { label: `Vendor &amp; Stakeholder Engagement`, text: `Served as the sole PM point of contact for external vendor executives, steering collaborative assessment workshops and unblocking technical alignment between vendors and MSD Data Privacy officers.` },
+      { label: `Steering &amp; Monitoring`, text: `Ran bi-weekly team tracking sessions and monthly executive steering committee updates (including the Data Privacy Officer and PMP Mentor) to review preliminary risk findings.` },
+    ],
+    impact: [
+      { label: `Risk Mitigation`, text: `Uncovered critical security vulnerabilities across 4 out of 5 vendors (80%), triggering mandatory remediation workflows before permitting ongoing data exchange.` },
+      { label: `Compliance Assurance`, text: `Brought vendor evaluation into full alignment with internal MSD cybersecurity standards and European data privacy requirements.` },
+      { label: `Scalable Blueprint`, text: `Established a validated, repeatable vendor assessment model that served as the foundational base for Phase 2.` },
+    ],
+    artifacts: [
+      { label: `Governance Deliverables`, text: `Vendor Security Assessment Questionnaire & Evidence Checklist.` },
+      { label: `Executive Reports`, text: `Anonymized Risk Classification Matrix presented to the Data Privacy Officer & Legal Counsel.` },
+    ],
+  },
+  {
+    title: `HH IT Tooling Backlog Transparency & Visibility Dashboard`,
+    role: `Implementation Lead`,
+    company: `MSD Sharp &amp; Dohme GmbH`,
+    companyType: `Global Enterprise Healthcare`,
+    duration: `May 2024 &ndash; Aug 2024`,
+    durationLabel: `4 Months`,
+    team: `2 &middot; Implementation Lead, Junior Developer`,
+    methodology: `Agile / Kanban`,
+    scope: `Demand Intake & Tooling Configuration for End-to-End Service Orchestration`,
+    hero: `Eliminated demand tracking blind spots by delivering an automated executive dashboard, accelerating executive decision-making across the portfolio.`,
+    tags: [`Jira`, `Confluence`, `MS Teams`],
+    situation: `MSD&rsquo;s Human Health (HH) IT End-to-End Service Orchestration team was receiving high volumes of tool configuration and demand requests from multiple internal IT stakeholders. However, leadership had zero unified visibility into work backlogs, priority alignment, or adherence to enterprise architecture standards.`,
+    task: `Lead a targeted initiative as an internal implementation lead to build a centralized, lightweight backlog visibility and decision-support mechanism for IT leadership.`,
+    constraints: `Short-term timeline, strict requirement for a simple/usable non-bloated tech stack, and reliance on a junior developer for technical configuration.`,
+    actions: [
+      { label: `Governance &amp; Process`, text: `Established clear acceptance criteria, roles, and a phased rollout model (Proof of Concept to Production) to ensure rapid adoption and zero scope creep.` },
+      { label: `Stakeholder Management`, text: `Conducted bottom-up discovery sessions with demand intake, tooling, and reporting stakeholders to align requirements, culminating in interactive feedback workshops with leadership.` },
+      { label: `Execution &amp; Delivery`, text: `Guided a junior developer on filter logic, data structuring, and UI design while directly stepping in hands-on to write complex Jira query configurations and unblock technical dependencies.` },
+      { label: `Risk &amp; Bottleneck Mitigation`, text: `Addressed long-term adoption and operational risks early by keeping tooling architecture lightweight and training the internal host team to ensure complete post-launch self-sufficiency.` },
+    ],
+    impact: [
+      { label: `Efficiency Gains`, text: `Shifted the team from manual status gathering to automated, real-time Jira-to-Confluence data aggregation.` },
+      { label: `Decision-Making Speed`, text: `Enabled leadership to make faster, value-driven prioritization decisions during demand intake reviews.` },
+      { label: `Operational Quality`, text: `Standardized Jira labeling and tagging across all incoming demand streams, dramatically improving data hygiene.` },
+    ],
+    artifacts: [
+      { label: `Architecture Schema`, text: `Jira-to-Confluence automated macro integration model.` },
+      { label: `Documentation`, text: `Standard Operating Procedure (SOP) and maintainer guide handed over to internal administrators.` },
+    ],
+  },
+  {
+    title: `AMC Creative & Ad Group Overlap Analysis for Incremental Reach`,
+    role: `Project Lead`,
+    company: `Amazon Ads`,
+    companyType: `Global CPG Enterprise`,
+    duration: `Mar 2023 &ndash; May 2023`,
+    durationLabel: `3 Months`,
+    team: `4 &middot; Project Lead, AMC Product Specialists, Account Managers`,
+    methodology: `Product Enhancement / Agile Analytics`,
+    scope: `Enterprise Self-Service Analytics Tooling Development`,
+    hero: `Eliminated wasted ad spend by developing an ad group/creative overlap model in AMC, later launched globally to all AMC Premium clients.`,
+    tags: [`Amazon Marketing Cloud`, `Advanced SQL`, `Privacy Governance`, `Analytics`],
+    situation: `A major CPG client was experiencing ad fatigue and wasted media spend because existing Amazon Marketing Cloud (AMC) analytics only calculated audience overlap at the campaign level, failing to reveal audience duplication at lower ad-group and creative levels.`,
+    task: `Build, validate, and scale an advanced SQL-based analytical solution that identifies audience overlap, campaign fatigue, and new-to-brand exposure at granular creative levels.`,
+    constraints: `Strict 3-month timeline, privacy-safe pseudonymized data aggregation thresholds, and rigid AMC global product code requirements.`,
+    actions: [
+      { label: `Product Strategy &amp; Scaling`, text: `Partnered with the AMC global product team to elevate a one-off client request into a scalable, productized insight template for the entire platform.` },
+      { label: `Hands-On Development &amp; Validation`, text: `Wrote custom AMC SQL scripts analyzing creative-level exposure, validated outputs across multiple brand datasets, and ran iterative sanity-check sessions with brand managers.` },
+      { label: `Risk &amp; Governance Management`, text: `Proactively added usage guardrails within code documentation to prevent client misinterpretation of pseudonymized privacy-safe datasets.` },
+      { label: `Product Release`, text: `Conducted formal reviews, secured sign-off from product engineering, and authored the user documentation for platform-wide rollout.` },
+    ],
+    impact: [
+      { label: `Product Innovation`, text: `Scaled a client requirement into a global insight template deployed to 100% of AMC Premium enterprise clients.` },
+      { label: `Cost Efficiency`, text: `Enabled the requesting CPG client to replace paid custom analytics queries with a continuous self-service optimization tool.` },
+      { label: `Ad Spend Optimization`, text: `Provided advertisers actionable data to stop ad fatigue and reallocate budgets toward incremental, new-to-brand shoppers.` },
+    ],
+    artifacts: [
+      { label: `Code Base`, text: `Production-Ready AMC Granular Overlap SQL Template.` },
+      { label: `User Documentation`, text: `AMC Self-Service Execution & Data Interpretation Guide.` },
+    ],
+  },
+  {
+    title: `Impact of Sponsored Products on Sales & Discovery`,
+    role: `Analytics Lead`,
+    company: `Amazon Ads`,
+    companyType: `Global Marketing Science & Product Organization`,
+    duration: `Jun 2022 &ndash; Sep 2022`,
+    durationLabel: `4 Months`,
+    team: `6 &middot; Analytics Lead, Data Engineers, Tech Writers, Marketing Scientists, Statisticians`,
+    methodology: `Global Quantitative Analysis (11 Marketplaces)`,
+    scope: `Worldwide Advertiser Impact Study`,
+    hero: `Architected an 11-country global analytical study proving Sponsored Products drives sales and discovery within 4 weeks of launch.`,
+    tags: [`SQL Pipeline Engineering`, `Non-Parametric Statistics`, `Enterprise Analytics`, `Confluence`],
+    situation: `Global advertisers frequently questioned the immediate business return and speed-to-impact of activating Sponsored Products campaigns, creating friction for ad sales teams across international marketplaces.`,
+    task: `Lead a global analytical research effort across 11 international marketplaces to quantify short-term discovery and sales velocity improvements within 4 weeks of ad activation.`,
+    constraints: `High cross-marketplace variance, macro-economic seasonality distortions, strict sample-size significance limits, and multi-region legal/PR review barriers.`,
+    actions: [
+      { label: `Global Framework Standardizing`, text: `Designed a standardized research framework across all 11 marketplaces, establishing strict eligibility criteria to isolate Sponsored Products activity from confounding marketing channels.` },
+      { label: `Data Pipeline Leadership`, text: `Coordinated data analysts and engineers to write and validate distributed SQL pipelines processing millions of product-level impression and purchase events.` },
+      { label: `Seasonality Indexing &amp; Quality Control`, text: `Designed a normalization method that indexed ASIN growth against category benchmarks to strip out broader market seasonality and promotional trends.` },
+      { label: `Statistical Rigor &amp; Publishing`, text: `Partnered with Marketing Scientists and Statisticians to apply non-parametric testing frameworks, subsequently guiding technical writers through legal/PR sign-off for global release.` },
+    ],
+    impact: [
+      { label: `Global Proof-Point Deployment`, text: `Delivered a verified sales proof point deployed across Amazon Ads sales teams in 11 countries.` },
+      { label: `Clear Expectations`, text: `Provided advertisers with definitive data proving discovery uplift patterns within the initial 4-week window post-activation.` },
+      { label: `Cross-Organizational Alignment`, text: `Unified Product Marketing, Legal, and Analytics around a single global benchmark definition for product launch velocity.` },
+    ],
+    artifacts: [
+      { label: `Data Engineering`, text: `11-Country Standardized SQL Data Extraction Architecture.` },
+      { label: `Whitepaper / Proof Point`, text: `Published Global Sponsored Products Impact Study Deck.` },
+    ],
+  },
+  {
+    title: `Conversion Path & Media Mix Effectiveness Analysis`,
+    role: `Project Lead &ndash; Analytics`,
+    company: `Amazon Ads`,
+    companyType: `Client: Diageo &middot; Global Enterprise CPG`,
+    duration: `Apr 2022 &ndash; May 2022`,
+    durationLabel: `2 Months`,
+    team: `3 &middot; Analytics Leads, Account Managers`,
+    methodology: `Data Analytics / Quantitative Research`,
+    scope: `Multi-Touch Attribution & ROAS Analysis`,
+    hero: `Optimized media spend and return on ad spend (ROAS) for Diageo by mapping multi-touch customer conversion paths in Amazon Marketing Cloud.`,
+    tags: [`Amazon Marketing Cloud`, `SQL`, `Strategic Decks`, `Data Analytics`],
+    situation: `Global CPG beverage enterprise Diageo needed data-driven clarity on how different Amazon Ads ad formats (Display, Video, Search) interacted across customer buying journeys to reallocate advertising budgets effectively.`,
+    task: `Define, execute, and deliver an advanced multi-touch conversion path and campaign media-mix analysis in Amazon Marketing Cloud (AMC) within 8 weeks.`,
+    constraints: `High volumes of raw event-level data, strict 14-day lookback window boundaries, and the need to turn complex analytics into executive decisions.`,
+    actions: [
+      { label: `Charter &amp; Scope Alignment`, text: `Authored the Project Charter defining conversion triggers, lookback windows, and core performance KPIs (ROAS, CVR, time-to-conversion) with Diageo marketing executives.` },
+      { label: `Hands-on SQL Execution &amp; Lead Analytics`, text: `Designed two analytical frameworks: "Path to Conversion" (user-level ad sequence mapping) and "Campaign Mix" (single vs. multi-format incremental lift calculation) using advanced AMC SQL queries.` },
+      { label: `Stakeholder Feedback Loops`, text: `Replaced heavy status reports with frequent working syncs with account teams, iteratively refining channel grouping logic and exposure rules.` },
+      { label: `Data Storytelling`, text: `Translated complex multi-touch attribution outputs into a clear recommendation deck highlighting optimal media sequencing and diminishing return thresholds.` },
+    ],
+    impact: [
+      { label: `Capital Efficiency`, text: `Identified ad exposure sequences that maximized incremental ROAS, showing Diageo leadership exactly where over-exposure occurred.` },
+      { label: `Funnel Optimization`, text: `Proved how upper-funnel ad exposure directly reduced customer time-to-conversion, guiding future campaign planning.` },
+      { label: `Actionable Playbook`, text: `Delivered a media sequencing playbook adopted by Amazon sales teams for client account strategies.` },
+    ],
+    artifacts: [
+      { label: `Analytical Models`, text: `AMC SQL Event-Pathing Queries & Multi-Touch Attribution Logic.` },
+      { label: `Client Deliverable`, text: `Anonymized Media Sequencing & Budget Reallocation Deck presented to Diageo executives.` },
+    ],
+  },
+  {
+    title: `Sponsored Products Bidding Strategy Proof Point Development`,
+    role: `Analytics Lead`,
+    company: `Amazon Ads`,
+    companyType: `Internal Global Product Marketing & Sales Enablement`,
+    duration: `Dec 2021 &ndash; Jan 2022`,
+    durationLabel: `2 Months`,
+    team: `4 &middot; Analytics Lead, Data Analysts, Statistician, Technical Writer`,
+    methodology: `Statistical Analysis / Scientific Research`,
+    scope: `Global Sales Enablement Data Proof Point`,
+    hero: `Built a legally validated global sales proof point that proved performance gains of bidding strategies for new product launches, driving ad adoption.`,
+    tags: [`SQL`, `Statistical Hypothesis Testing`, `Technical Writing`, `Analytics`],
+    situation: `Amazon Ads sales teams lacked scientifically verified, legally approved proof points demonstrating how automated bidding strategies (e.g., Dynamic Up/Down vs. Fixed Bidding) directly influenced performance during new product (ASIN) launch phases.`,
+    task: `Define, extract, statistically validate, and publish an un-biased performance proof point comparing bidding strategies during the first 90 days of product launch.`,
+    constraints: `Rigid Amazon legal/PR guidelines for public-facing metrics, risk of advertiser sample bias, and complex multi-region data normalization.`,
+    actions: [
+      { label: `Hypothesis Governance`, text: `Framed unbiased, neutral research hypotheses upfront to prevent data-mining bias and ensure study results stood up to rigorous executive, statistical, and legal scrutinies.` },
+      { label: `Methodology Design`, text: `Partnered with statistics specialists to establish non-parametric confidence thresholds and isolate the first 90-day window after ASIN launch to normalize metrics across large and small advertisers.` },
+      { label: `Execution &amp; Cross-Functional Alignment`, text: `Directed data analysts in building SQL extraction pipelines, iteratively verifying intermediate data lifts (ROAS, clicks, conversions) with sales stakeholders.` },
+      { label: `Legal Translation &amp; Publication`, text: `Partnered with technical writers to convert complex statistical outputs into simple, legally compliant sales language that clearly articulated population and methodology parameters.` },
+    ],
+    impact: [
+      { label: `Sales Enablement`, text: `Delivered a published proof point deployed across Amazon Ads sales account teams globally to back up client pitch decks.` },
+      { label: `Advertiser Adoption`, text: `Removed advertiser hesitancy around automated bidding adoption during product launches by providing data-backed ROAS confidence metrics.` },
+      { label: `Knowledge Reuse`, text: `Built an analytical framework and lessons learned log that served as a template for subsequent research initiatives.` },
+    ],
+    artifacts: [
+      { label: `Research Artefacts`, text: `Statistical Methodology & Cohort Normalization Documentation.` },
+      { label: `Sales Collateral`, text: `Legally Approved External Sales Proof-Point One-Pager.` },
+    ],
+  },
+  {
+    title: `Automated Test System Development for Machine Vision Systems`,
+    role: `Project Lead &ndash; Automation Development`,
+    company: `Cognex Corporation Inc.`,
+    companyType: `Industrial Machine Vision Automation`,
+    duration: `Jun 2021 &ndash; Oct 2021`,
+    durationLabel: `5 Months`,
+    team: `4 &middot; Project Lead, Electro-Mechanical Engineer, IT Support, External Vendor`,
+    methodology: `Hardware-in-the-Loop Development / Rapid Prototyping`,
+    scope: `R&D Lab Test Bench Automation`,
+    hero: `Reduced camera calibration test duration significantly while increasing data precision by replacing manual testing with a Raspberry Pi automated setup.`,
+    tags: [`Python`, `Raspberry Pi`, `Zaber Linear Stages`, `Precision Optics`, `System Integration`],
+    situation: `Testing and optical calibration of complex industrial machine vision systems relied on manual stage adjustments and manual image capture, causing high operational test times, human error, and inconsistent quality data logging.`,
+    task: `Conceptualize, build, and deploy an automated test bench controlling camera positioning, triggering, and sensor data capture without altering core optical certification standards.`,
+    constraints: `Strict accuracy standards, hardware-software synchronization challenges, zero disruption to ongoing customer engineering support, and reliance on precision third-party components.`,
+    actions: [
+      { label: `Initiative Pitch &amp; Scope`, text: `Identified operational bottlenecks, formulated a business case, pitched the automation plan to executive management, and secured formal funding and internal resources.` },
+      { label: `Hands-on Hardware/Software Integration`, text: `Personally programmed Python scripts running on a Raspberry Pi to control high-precision Zaber linear motion stages, camera shutter triggers, and automated data collection workflows (70% technical execution, 30% project management).` },
+      { label: `Cross-Functional Coordination`, text: `Coordinated mechanical setup with electro-mechanical engineers, gathered requirements from field engineers, and managed external motion hardware vendor support.` },
+      { label: `Iterative Debugging &amp; Handover`, text: `Solved hardware alignment and data-capture bugs in short rapid syncs, created detailed operating runbooks, and transferred full ownership to senior lab engineers.` },
+    ],
+    impact: [
+      { label: `Efficiency Gains`, text: `Drastically reduced test cycle execution time while cutting lab labor hours.` },
+      { label: `Data Reliability`, text: `Eliminated human logging error, delivering 100% repeatable, precision-aligned calibration datasets.` },
+      { label: `Operational Continuity`, text: `Delivered operational manuals and troubleshooting guides, enabling long-term lab utilization post-project.` },
+    ],
+    artifacts: [
+      { label: `Engineering Artefacts`, text: `Hardware Integration Diagram & Raspberry Pi Motion Control Scripts.` },
+      { label: `System Documentation`, text: `Laboratory Operating Runbook & System Calibration Guide.` },
+    ],
+  },
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+
+// --- Now row ---
+const nowRow = document.getElementById('nowRow');
+nowRow.innerHTML = currentProjects.map(p => `
+  <div class="now-card shrink-0 w-[280px] sm:w-[320px] rounded-xl border border-white/10 bg-navy-850 p-6 card-hover">
+    <div class="flex items-center gap-2 mb-4">
+      <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+      <p class="text-[11px] font-mono tracking-widest text-teal-400">IN PROGRESS</p>
+    </div>
+    <h3 class="font-display text-lg mb-2 leading-snug">${p.name}</h3>
+    <p class="text-sm text-white/60 leading-relaxed mb-5">${p.objective}</p>
+    <p class="text-xs font-mono text-brass-400/90">${p.timeline}</p>
+  </div>
+`).join('');
+
+// --- Tech stack ---
+const stackGroups = document.getElementById('stackGroups');
+stackGroups.innerHTML = techStack.map(g => `
+  <div>
+    <p class="text-xs font-mono tracking-widest text-white/40 mb-4">${g.group}</p>
+    <div class="flex flex-wrap gap-3">
+      ${g.items.map(item => `
+        <div class="tech-chip flex items-center gap-2.5 border border-white/10 bg-navy-850 rounded-full pl-3 pr-4 py-2">
+          <i class="${item.icon} text-teal-400 text-sm w-4 text-center"></i>
+          <span class="text-sm text-white/80">${item.name}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+`).join('');
+
+// --- Timeline ---
+const timelineList = document.getElementById('timelineList');
+timelineList.innerHTML = projects.map((p, i) => {
+  const side = i % 2 === 0 ? 'md:justify-start' : 'md:justify-end';
+  return `
+  <div class="relative flex ${side} md:pl-0 pl-10">
+    <!-- node -->
+    <div class="node-dot absolute left-[8px] md:left-1/2 md:-translate-x-1/2 top-2 w-3.5 h-3.5 rounded-full bg-brass-500" data-node="${i}"></div>
+
+    <div class="w-full md:w-[46%]">
+      <button type="button" data-open="${i}"
+        class="timeline-card group w-full text-left card-hover rounded-xl border border-white/15 bg-navy-850 p-6 md:p-7 shadow-[0_10px_30px_-15px_rgba(0,0,0,0.65)]">
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span class="font-mono text-[11px] tracking-widest text-teal-400">${p.duration}</span>
+          <span class="font-mono text-[11px] tracking-widest text-white/35">${p.durationLabel}</span>
+        </div>
+
+        <h3 class="font-display text-xl leading-snug mb-1 text-white">${p.title}</h3>
+        <p class="text-sm text-brass-400/90 mb-4">${p.role} &middot; ${p.company}</p>
+
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/85"><i class="fa-solid fa-users mr-1.5 text-teal-400"></i>${p.team.split(' &middot; ')[0]}</span>
+          <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white"><i class="fa-solid fa-diagram-project mr-1.5 text-brass-400"></i>${p.methodology}</span>
+        </div>
+
+        <p class="text-sm text-white/75 leading-relaxed mb-5">${p.hero}</p>
+
+        <div class="flex flex-wrap gap-1.5 mb-5">
+          ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded border border-teal-400/25 text-teal-300/90 bg-teal-400/5">${t}</span>`).join('')}
+        </div>
+
+        <span class="inline-flex items-center gap-2 text-xs font-mono tracking-wide text-brass-400 group-hover:gap-3 transition-all">
+          + View Case Study
+        </span>
+      </button>
+    </div>
+  </div>
+  `;
+}).join('');
+
+/* ============================================================
+   MODAL LOGIC
+   ============================================================ */
+
+const backdrop = document.getElementById('modalBackdrop');
+const modalCard = document.getElementById('modalCard');
+const modalContent = document.getElementById('modalContent');
+let activeNode = null;
+
+function renderModal(p, idx) {
+  modalContent.innerHTML = `
+    <div class="sticky top-0 z-10 bg-navy-850/95 backdrop-blur border-b border-white/10 px-6 md:px-8 py-5 flex items-start justify-between gap-4">
+      <div>
+        <p class="font-mono text-[11px] tracking-widest text-teal-400 mb-2">${p.duration} &middot; ${p.durationLabel}</p>
+        <h3 class="font-display text-2xl leading-snug pr-4">${p.title}</h3>
+        <p class="text-sm text-brass-400/90 mt-1">${p.role} &middot; ${p.company} <span class="text-white/40">(${p.companyType})</span></p>
+      </div>
+      <button id="modalClose" aria-label="Close case study" class="shrink-0 w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 hover:text-white hover:border-white/40 transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="px-6 md:px-8 py-7 space-y-8">
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div class="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+          <p class="text-[10px] font-mono tracking-widest text-white/35 mb-1.5">TEAM SIZE</p>
+          <p class="text-sm text-white/85">${p.team}</p>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+          <p class="text-[10px] font-mono tracking-widest text-white/35 mb-1.5">METHODOLOGY</p>
+          <p class="text-sm text-white/85">${p.methodology}</p>
+        </div>
+        <div class="rounded-lg border border-white/10 bg-white/[0.03] p-4">
+          <p class="text-[10px] font-mono tracking-widest text-white/35 mb-1.5">SCOPE</p>
+          <p class="text-sm text-white/85">${p.scope}</p>
+        </div>
+      </div>
+
+      <div class="rounded-lg border border-brass-500/25 bg-brass-500/[0.06] p-5">
+        <p class="text-[10px] font-mono tracking-widest text-brass-400 mb-2">VALUE DELIVERED</p>
+        <p class="text-base text-white leading-relaxed">${p.hero}</p>
+      </div>
+
+      <section>
+        <p class="text-[11px] font-mono tracking-widest text-teal-400 mb-3">01 &middot; CONTEXT &amp; CHALLENGE</p>
+        <div class="space-y-3 text-sm text-white/75 leading-relaxed">
+          <p><span class="text-white font-semibold">Situation &mdash; </span>${p.situation}</p>
+          <p><span class="text-white font-semibold">Task &mdash; </span>${p.task}</p>
+          <p><span class="text-white font-semibold">Constraints &mdash; </span>${p.constraints}</p>
+        </div>
+      </section>
+
+      <section>
+        <p class="text-[11px] font-mono tracking-widest text-teal-400 mb-3">02 &middot; PM INTERVENTION &amp; EXECUTION</p>
+        <div class="space-y-3">
+          ${p.actions.map(a => `
+            <div class="flex gap-3">
+              <i class="fa-solid fa-caret-right text-brass-400 mt-1 text-xs"></i>
+              <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">${a.label} &mdash; </span>${a.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section>
+        <p class="text-[11px] font-mono tracking-widest text-teal-400 mb-3">03 &middot; BUSINESS IMPACT &amp; VALUE DELIVERED</p>
+        <div class="space-y-3">
+          ${p.impact.map(a => `
+            <div class="flex gap-3">
+              <i class="fa-solid fa-check text-teal-400 mt-1 text-xs"></i>
+              <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">${a.label} &mdash; </span>${a.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <section>
+        <p class="text-[11px] font-mono tracking-widest text-teal-400 mb-3">04 &middot; PROJECT ARTIFACTS &amp; PROOF</p>
+        <div class="space-y-3">
+          ${p.artifacts.map(a => `
+            <div class="flex gap-3">
+              <i class="fa-solid fa-file-lines text-white/40 mt-1 text-xs"></i>
+              <p class="text-sm text-white/75 leading-relaxed"><span class="text-white font-semibold">${a.label} &mdash; </span>${a.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      </section>
+
+      <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+        ${p.tags.map(t => `<span class="text-[11px] px-2 py-0.5 rounded border border-teal-400/25 text-teal-300/90 bg-teal-400/5">${t}</span>`).join('')}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+}
+
+function openModal(idx) {
+  renderModal(projects[idx], idx);
+  backdrop.classList.remove('hidden');
+  backdrop.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  modalCard.classList.remove('modal-enter');
+  void modalCard.offsetWidth;
+  modalCard.classList.add('modal-enter');
+
+  if (activeNode) activeNode.classList.remove('active');
+  activeNode = document.querySelector(`[data-node="${idx}"]`);
+  if (activeNode) activeNode.classList.add('active');
+}
+
+function closeModal() {
+  backdrop.classList.add('hidden');
+  backdrop.classList.remove('flex');
+  document.body.style.overflow = '';
+  if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
+}
+
+timelineList.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-open]');
+  if (!btn) return;
+  openModal(parseInt(btn.getAttribute('data-open'), 10));
+});
+
+backdrop.addEventListener('click', (e) => {
+  if (e.target === backdrop) closeModal();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) closeModal();
+});
+</script>
+</body>
+</html>
